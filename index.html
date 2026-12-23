@@ -1,70 +1,113 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free AI Tools & Resources</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body {
-      background-color: #09090b;
-      color: #fafafa;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .glass {
-      background: rgba(24, 24, 27, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .blur-locked {
-      filter: blur(8px);
-      user-select: none;
-      pointer-events: none;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col items-center px-4 py-10 selection:bg-blue-500/30">
 
-  <!-- Background Glow -->
+  <!-- Premium Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Accents/Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Font Family Configuration for Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#05050a] text-slate-50 font-sans antialiased flex flex-col items-center px-4 py-10 sm:py-14 selection:bg-violet-500/30 selection:text-violet-200 overflow-x-hidden">
+
+  <!-- Ambient Aurora & Subtle Tech Grid Background -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-blue-600/20 blur-[120px] rounded-full"></div>
+    <!-- Subtle Grid Overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,#000_65%,transparent_100%)]"></div>
+    <!-- Multi-tone Aurora Glows -->
+    <div class="absolute top-[-14%] left-1/2 -translate-x-1/2 w-[92vw] max-w-[680px] h-[340px] bg-violet-600/25 blur-[135px] rounded-full"></div>
+    <div class="absolute top-[6%] left-[22%] w-[45vw] max-w-[340px] h-[220px] bg-fuchsia-600/15 blur-[120px] rounded-full"></div>
+    <div class="absolute top-[10%] right-[18%] w-[45vw] max-w-[320px] h-[220px] bg-cyan-500/15 blur-[120px] rounded-full"></div>
   </div>
 
-  <main class="w-full max-w-2xl space-y-6">
+  <!-- Main Wrapper -->
+  <main class="w-full max-w-2xl space-y-7">
 
-    <!-- Header -->
-    <div class="text-center space-y-3">
-      <span id="badge-text" class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20"></span>
-      <h1 id="main-title" class="text-3xl sm:text-4xl font-bold tracking-tight text-white"></h1>
-      <p id="main-subtitle" class="text-zinc-400 text-sm sm:text-base max-w-lg mx-auto"></p>
-    </div>
+    <!-- Header Section -->
+    <header class="text-center space-y-4">
+      <span
+        id="badge-text"
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase rounded-full bg-gradient-to-r from-violet-500/15 via-fuchsia-500/10 to-cyan-500/15 text-violet-200 border border-violet-400/30 shadow-[0_0_24px_rgba(139,92,246,0.22)]"
+      ></span>
+
+      <h1
+        id="main-title"
+        class="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] bg-gradient-to-r from-white via-violet-100 to-cyan-200 bg-clip-text text-transparent pb-1"
+      ></h1>
+
+      <p
+        id="main-subtitle"
+        class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-lg mx-auto font-normal"
+      ></p>
+    </header>
 
     <!-- Unlock Gate Card -->
-    <section id="gate-card" class="glass rounded-2xl p-5 sm:p-7 space-y-5 shadow-2xl">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <section
+      id="gate-card"
+      class="bg-[#0c0c18]/80 backdrop-blur-2xl border border-violet-500/20 rounded-2xl p-5 sm:p-7 space-y-5 shadow-[0_20px_70px_-15px_rgba(124,58,237,0.22),inset_0_1px_0_rgba(255,255,255,0.1)]"
+    >
+      <!-- Gate Card Header -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/25 to-fuchsia-500/20 border border-violet-400/35 flex items-center justify-center text-violet-300 shrink-0 shadow-[0_0_20px_rgba(139,92,246,0.25)]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
         </div>
         <div>
-          <h2 class="font-semibold text-white text-base sm:text-lg">Unlock Instant Access (Free)</h2>
-          <p class="text-xs sm:text-sm text-zinc-400">Complete 2 quick steps to reveal the full list below.</p>
+          <h2 class="font-display font-bold text-white text-lg sm:text-xl tracking-tight">
+            Unlock Instant Access (Free)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+            Complete 2 quick steps to reveal the full list below.
+          </p>
         </div>
       </div>
 
       <!-- Step 1 -->
-      <div class="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
+      <div class="p-4 sm:p-5 rounded-xl bg-[#070710]/85 border border-white/[0.08] hover:border-violet-500/30 transition-colors space-y-3.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold uppercase tracking-wide text-zinc-400">Step 1</span>
-          <span class="text-xs text-zinc-500">Takes 10 seconds</span>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-300 bg-violet-500/15 px-2.5 py-0.5 rounded-md border border-violet-400/25">
+            Step 01
+          </span>
+          <span class="font-mono text-[11px] text-slate-500">~10 sec</span>
         </div>
-        <p class="text-sm text-zinc-200">
+
+        <p class="text-sm text-slate-200 leading-relaxed">
           Open my X (Twitter) profile, pick any post, and copy its link.
         </p>
-        <a id="x-profile-btn" href="#" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-lg bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+
+        <a
+          id="x-profile-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-5 py-3 rounded-xl bg-white text-[#070710] font-display font-bold text-sm tracking-tight hover:bg-violet-50 active:scale-[0.98] shadow-[0_0_25px_rgba(255,255,255,0.14)] transition"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
           </svg>
           <span>Go to X Profile</span>
@@ -72,72 +115,116 @@
       </div>
 
       <!-- Step 2 -->
-      <form id="unlock-form" class="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
-        <span class="text-xs font-semibold uppercase tracking-wide text-zinc-400 block">Step 2</span>
-        <label for="post-link" class="text-sm text-zinc-200 block">
+      <form
+        id="unlock-form"
+        class="p-4 sm:p-5 rounded-xl bg-[#070710]/85 border border-white/[0.08] hover:border-cyan-500/30 transition-colors space-y-3.5"
+        novalidate
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300 bg-cyan-500/15 px-2.5 py-0.5 rounded-md border border-cyan-400/25">
+            Step 02
+          </span>
+          <span class="font-mono text-[11px] text-slate-500">Instant unlock</span>
+        </div>
+
+        <label for="post-link" class="text-sm text-slate-200 block leading-relaxed">
           Paste the copied X post link below to unlock:
         </label>
+
         <input
           id="post-link"
           type="text"
+          autocomplete="off"
           placeholder="https://x.com/username/status/..."
-          class="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-700 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition"
+          class="w-full px-4 py-3 rounded-xl bg-[#0b0b16] border border-white/10 font-mono text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-500/25 transition"
         />
-        <p id="error-msg" class="text-xs text-red-400 hidden">Please paste a link in the box first.</p>
+
+        <p id="error-msg" class="text-xs font-medium text-rose-400 hidden">
+          Please paste a link in the box first.
+        </p>
 
         <button
           id="submit-btn"
           type="submit"
-          class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 hover:from-violet-500 hover:via-fuchsia-500 hover:to-indigo-500 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base tracking-tight transition flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_30px_rgba(139,92,246,0.4)]"
+        >
           <span>Unlock Free List</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
         </button>
       </form>
     </section>
 
     <!-- Success Banner (Hidden until unlocked) -->
-    <div id="unlocked-banner" class="hidden rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3">
-      <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+    <div
+      id="unlocked-banner"
+      class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-cyan-500/10 border border-emerald-400/35 shadow-[0_0_30px_rgba(16,185,129,0.16)] flex items-center gap-3.5"
+    >
+      <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
         </svg>
       </div>
       <div>
-        <p class="text-sm font-semibold text-emerald-300">Access Unlocked!</p>
-        <p class="text-xs text-emerald-200/80">Bookmark this page or grab all links below.</p>
+        <p class="font-display text-base font-bold text-emerald-300 tracking-tight">Access Unlocked!</p>
+        <p class="text-xs sm:text-sm text-emerald-100/80">Bookmark this page or grab all links below.</p>
       </div>
     </div>
 
     <!-- Resource List Section -->
     <section id="resource-section" class="relative">
       <!-- Lock Overlay -->
-      <div id="lock-overlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-zinc-950/40">
-        <div class="px-4 py-2 rounded-full glass text-xs font-medium text-zinc-200 shadow-lg">
-          Locked Preview — Complete Steps Above to Reveal
+      <div
+        id="lock-overlay"
+        class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-[#05050a]/45"
+      >
+        <div class="px-4 py-2.5 rounded-full bg-[#0e0e1c]/95 backdrop-blur-md border border-violet-400/35 font-mono text-[11px] sm:text-xs font-medium tracking-wide text-violet-200 shadow-[0_0_30px_rgba(139,92,246,0.28)]">
+          LOCKED PREVIEW &bull; COMPLETE STEPS ABOVE
         </div>
       </div>
 
-      <!-- Content Container -->
-      <div id="resource-content" class="glass rounded-2xl p-5 sm:p-6 space-y-4 blur-locked transition-all duration-500">
-        <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-          <h3 class="font-semibold text-white text-base">Unlocked Resources</h3>
-          <span id="item-count" class="text-xs text-zinc-400"></span>
+      <!-- Content Container (Blurred while locked) -->
+      <div
+        id="resource-content"
+        class="bg-[#0c0c18]/80 backdrop-blur-2xl border border-white/10 rounded-2xl p-5 sm:p-6 space-y-4 blur-md select-none pointer-events-none transition-all duration-500 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)]"
+      >
+        <div class="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
+          <h3 class="font-display font-bold text-white text-lg tracking-tight">
+            Unlocked Resources
+          </h3>
+          <span
+            id="item-count"
+            class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-violet-500/10 text-violet-300 border border-violet-400/20"
+          ></span>
         </div>
 
         <!-- Tools List rendered by JS -->
         <div id="tools-list" class="space-y-3"></div>
 
         <!-- Optional Extra Link Button (Notion / Google Drive / Sheet) -->
-        <div id="bonus-box" class="hidden pt-3 border-t border-zinc-800">
-          <a id="bonus-link" href="#" target="_blank" rel="noopener noreferrer"
-             class="block w-full text-center py-3 rounded-xl bg-zinc-100 hover:bg-white text-black font-semibold text-sm transition">
-          </a>
+        <div id="bonus-box" class="hidden pt-4 border-t border-white/[0.08]">
+          <a
+            id="bonus-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full text-center py-3.5 rounded-xl bg-gradient-to-r from-white to-violet-100 hover:from-violet-50 hover:to-white text-[#070710] font-display font-bold text-sm tracking-tight shadow-[0_0_25px_rgba(139,92,246,0.2)] transition"
+          ></a>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="text-center pt-4 text-xs text-zinc-600">
-      Curated by <a id="footer-handle" href="#" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-white underline"></a>
+    <footer class="text-center pt-4 text-xs text-slate-500">
+      Curated by
+      <a
+        id="footer-handle"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono text-violet-300 hover:text-cyan-300 underline decoration-violet-500/40 underline-offset-4 transition"
+      ></a>
     </footer>
 
   </main>
@@ -148,9 +235,9 @@
     // =========================================================
     const SITE_CONFIG = {
       badge: "FREE RESOURCE • 2026 EDITION",
-      title: "Top Free AI Tools List",
+      title: "Top 10 Uncensored AI Tools",
       subtitle: "Handpicked free AI tools for video, automation, and content creation. No paid subscription needed.",
-      
+
       // Apna X (Twitter) username aur profile link yahan daalein:
       xHandle: "@rahulxbt1",
       xProfileUrl: "https://x.com/rahulxbt1",
@@ -162,34 +249,16 @@
       // Yahan apni tools list ya prompts add/edit karein:
       resources: [
         {
-          name: "1. NotebookLM",
-          category: "Research & Audio",
-          description: "Turn PDFs, YouTube videos, and notes into study guides or AI podcasts for free.",
-          url: "https://notebooklm.google.com"
-        },
-        {
-          name: "2. DaVinci Resolve",
-          category: "Video Editing",
-          description: "Hollywood-grade video editing and color grading with zero watermarks.",
-          url: "https://www.blackmagicdesign.com/products/davinciresolve"
-        },
-        {
-          name: "3. Napkin AI",
-          category: "Visuals",
-          description: "Instantly convert plain text into clean diagrams and flowcharts.",
-          url: "https://www.napkin.ai"
-        },
-        {
-          name: "4. Ollama",
-          category: "Local AI",
-          description: "Run open-source AI models locally on your own computer with zero monthly cost.",
-          url: "https://ollama.com"
-        },
-        {
-          name: "5. Google AI Studio",
-          category: "AI Workspace",
-          description: "Test prompts, analyze videos, and build workflows with generous free limits.",
-          url: "https://aistudio.google.com"
+          1. DeepSeek V4.1 Flash
+2. GLM 5.3
+3. Kimi K3.1 Pro 
+4. GLM 5.3 Flash 
+5. Qwen4-35B-A3B 
+6. Inkling 2 
+7. Inkling 2 Mini
+8. Gemma 4 31B Heretic
+9. Hermes 4 70B
+10. Dolphin Mistral 24B Venice Edition
         }
       ]
     };
@@ -197,82 +266,101 @@
     // NEECHE KE CODE KO CHANGE KARNE KI ZAROORAT NAHI HAI
     // =========================================================
 
-    // Page setup
-    document.title = SITE_CONFIG.title;
-    document.getElementById("badge-text").textContent = SITE_CONFIG.badge;
-    document.getElementById("main-title").textContent = SITE_CONFIG.title;
-    document.getElementById("main-subtitle").textContent = SITE_CONFIG.subtitle;
-    document.getElementById("x-profile-btn").href = SITE_CONFIG.xProfileUrl;
+    /**
+     * Initializes page content from SITE_CONFIG and binds unlock interactions.
+     */
+    function initPage() {
+      try {
+        // Basic text & header bindings
+        document.title = SITE_CONFIG.title;
+        document.getElementById("badge-text").textContent = SITE_CONFIG.badge;
+        document.getElementById("main-title").textContent = SITE_CONFIG.title;
+        document.getElementById("main-subtitle").textContent = SITE_CONFIG.subtitle;
+        document.getElementById("x-profile-btn").href = SITE_CONFIG.xProfileUrl;
 
-    const footerHandle = document.getElementById("footer-handle");
-    footerHandle.textContent = SITE_CONFIG.xHandle;
-    footerHandle.href = SITE_CONFIG.xProfileUrl;
+        const footerHandle = document.getElementById("footer-handle");
+        footerHandle.textContent = SITE_CONFIG.xHandle;
+        footerHandle.href = SITE_CONFIG.xProfileUrl;
 
-    // Render list items
-    const toolsList = document.getElementById("tools-list");
-    document.getElementById("item-count").textContent = `${SITE_CONFIG.resources.length} items`;
+        // Render tool cards safely
+        const toolsList = document.getElementById("tools-list");
+        document.getElementById("item-count").textContent = `${SITE_CONFIG.resources.length} items`;
 
-    SITE_CONFIG.resources.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "p-4 rounded-xl bg-zinc-900/70 border border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
-      card.innerHTML = `
-        <div class="space-y-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h4 class="font-semibold text-white text-sm">${item.name}</h4>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">${item.category}</span>
-          </div>
-          <p class="text-xs text-zinc-400 leading-relaxed">${item.description}</p>
-        </div>
-        <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-           class="shrink-0 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-blue-600/15 hover:bg-blue-600 text-blue-400 hover:text-white border border-blue-500/30 text-xs font-semibold transition">
-          Visit →
-        </a>
-      `;
-      toolsList.appendChild(card);
-    });
+        SITE_CONFIG.resources.forEach((item) => {
+          const card = document.createElement("div");
+          card.className =
+            "p-4 rounded-xl bg-[#080812]/80 hover:bg-[#111124]/90 border border-white/[0.07] hover:border-violet-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition";
 
-    // Optional bonus link
-    if (SITE_CONFIG.bonusUrl && SITE_CONFIG.bonusUrl.trim() !== "") {
-      document.getElementById("bonus-box").classList.remove("hidden");
-      const bonusLink = document.getElementById("bonus-link");
-      bonusLink.href = SITE_CONFIG.bonusUrl;
-      bonusLink.textContent = SITE_CONFIG.bonusButtonText;
+          card.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h4 class="font-display font-bold text-white text-base tracking-tight">${item.name}</h4>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-violet-500/10 text-violet-300 border border-violet-400/20">${item.category}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${item.description}</p>
+            </div>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-500/15 to-cyan-500/15 hover:from-violet-600 hover:to-fuchsia-600 text-violet-200 hover:text-white border border-violet-400/30 font-display font-bold text-xs tracking-tight transition">
+              Visit &rarr;
+            </a>
+          `;
+          toolsList.appendChild(card);
+        });
+
+        // Optional bonus link handling
+        if (SITE_CONFIG.bonusUrl && SITE_CONFIG.bonusUrl.trim() !== "") {
+          document.getElementById("bonus-box").classList.remove("hidden");
+          const bonusLink = document.getElementById("bonus-link");
+          bonusLink.href = SITE_CONFIG.bonusUrl;
+          bonusLink.textContent = SITE_CONFIG.bonusButtonText;
+        }
+
+        // Form unlock logic
+        const form = document.getElementById("unlock-form");
+        const input = document.getElementById("post-link");
+        const errorMsg = document.getElementById("error-msg");
+        const submitBtn = document.getElementById("submit-btn");
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const value = input.value.trim();
+
+          if (value.length === 0) {
+            errorMsg.classList.remove("hidden");
+            input.focus();
+            return;
+          }
+
+          errorMsg.classList.add("hidden");
+          submitBtn.disabled = true;
+          submitBtn.classList.add("opacity-80", "cursor-not-allowed");
+          submitBtn.innerHTML = `
+            <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+            </svg>
+            <span>Verifying post link...</span>
+          `;
+
+          setTimeout(() => {
+            document.getElementById("gate-card").classList.add("hidden");
+            document.getElementById("unlocked-banner").classList.remove("hidden");
+            document.getElementById("lock-overlay").classList.add("hidden");
+
+            const resourceContent = document.getElementById("resource-content");
+            resourceContent.classList.remove("blur-md", "select-none", "pointer-events-none");
+
+            document.getElementById("unlocked-banner").scrollIntoView({ behavior: "smooth" });
+          }, 1100);
+        });
+      } catch (err) {
+        console.error("Failed to initialize resource page:", err);
+      }
     }
 
-    // Basic Unlock Logic (Kuch bhi input daalne par unlock hoga)
-    const form = document.getElementById("unlock-form");
-    const input = document.getElementById("post-link");
-    const errorMsg = document.getElementById("error-msg");
-    const submitBtn = document.getElementById("submit-btn");
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const value = input.value.trim();
-
-      if (value.length === 0) {
-        errorMsg.classList.remove("hidden");
-        input.focus();
-        return;
-      }
-
-      errorMsg.classList.add("hidden");
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
-        </svg>
-        <span>Verifying post link...</span>
-      `;
-
-      setTimeout(() => {
-        document.getElementById("gate-card").classList.add("hidden");
-        document.getElementById("unlocked-banner").classList.remove("hidden");
-        document.getElementById("lock-overlay").classList.add("hidden");
-        document.getElementById("resource-content").classList.remove("blur-locked");
-        document.getElementById("unlocked-banner").scrollIntoView({ behavior: "smooth" });
-      }, 1100);
-    });
+    // Run initialization when DOM is ready
+    document.addEventListener("DOMContentLoaded", initPage);
   </script>
 </body>
 </html>
+```
