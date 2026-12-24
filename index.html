@@ -1,366 +1,1320 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free AI Tools & Resources</title>
+  <title>Exclusive Resource Vault</title>
 
-  <!-- Premium Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Accents/Tags) -->
+  <!-- Premium Typography Stack -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #06070a;
+      --surface: rgba(17, 19, 26, 0.78);
+      --surface-solid: #10121a;
+      --surface-elevated: #161924;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f5f7ff;
+      --text-secondary: #98a0b8;
+      --text-muted: #666e85;
+      --accent: #7c5cff;
+      --accent-glow: rgba(124, 92, 255, 0.28);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
 
-  <!-- Custom Font Family Configuration for Tailwind -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
-</head>
-<body class="min-h-screen bg-[#05050a] text-slate-50 font-sans antialiased flex flex-col items-center px-4 py-10 sm:py-14 selection:bg-violet-500/30 selection:text-violet-200 overflow-x-hidden">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <!-- Ambient Aurora & Subtle Tech Grid Background -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <!-- Subtle Grid Overlay -->
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,#000_65%,transparent_100%)]"></div>
-    <!-- Multi-tone Aurora Glows -->
-    <div class="absolute top-[-14%] left-1/2 -translate-x-1/2 w-[92vw] max-w-[680px] h-[340px] bg-violet-600/25 blur-[135px] rounded-full"></div>
-    <div class="absolute top-[6%] left-[22%] w-[45vw] max-w-[340px] h-[220px] bg-fuchsia-600/15 blur-[120px] rounded-full"></div>
-    <div class="absolute top-[10%] right-[18%] w-[45vw] max-w-[320px] h-[220px] bg-cyan-500/15 blur-[120px] rounded-full"></div>
-  </div>
+    html {
+      scroll-behavior: smooth;
+    }
 
-  <!-- Main Wrapper -->
-  <main class="w-full max-w-2xl space-y-7">
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
 
-    <!-- Header Section -->
-    <header class="text-center space-y-4">
-      <span
-        id="badge-text"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase rounded-full bg-gradient-to-r from-violet-500/15 via-fuchsia-500/10 to-cyan-500/15 text-violet-200 border border-violet-400/30 shadow-[0_0_24px_rgba(139,92,246,0.22)]"
-      ></span>
+    /* Ambient Background Grid & Glow */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 18%, black 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 18%, black 25%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-      <h1
-        id="main-title"
-        class="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] bg-gradient-to-r from-white via-violet-100 to-cyan-200 bg-clip-text text-transparent pb-1"
-      ></h1>
+    .bg-orb {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 760px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.22) 0%, rgba(16, 185, 129, 0.09) 45%, transparent 72%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-      <p
-        id="main-subtitle"
-        class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-lg mx-auto font-normal"
-      ></p>
-    </header>
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 48px 20px 84px;
+    }
 
-    <!-- Unlock Gate Card -->
-    <section
-      id="gate-card"
-      class="bg-[#0c0c18]/80 backdrop-blur-2xl border border-violet-500/20 rounded-2xl p-5 sm:p-7 space-y-5 shadow-[0_20px_70px_-15px_rgba(124,58,237,0.22),inset_0_1px_0_rgba(255,255,255,0.1)]"
-    >
-      <!-- Gate Card Header -->
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/25 to-fuchsia-500/20 border border-violet-400/35 flex items-center justify-center text-violet-300 shrink-0 shadow-[0_0_20px_rgba(139,92,246,0.25)]">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-        </div>
-        <div>
-          <h2 class="font-display font-bold text-white text-lg sm:text-xl tracking-tight">
-            Unlock Instant Access (Free)
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Complete 2 quick steps to reveal the full list below.
-          </p>
-        </div>
-      </div>
+    /* Top Creator Pill */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
 
-      <!-- Step 1 -->
-      <div class="p-4 sm:p-5 rounded-xl bg-[#070710]/85 border border-white/[0.08] hover:border-violet-500/30 transition-colors space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-300 bg-violet-500/15 px-2.5 py-0.5 rounded-md border border-violet-400/25">
-            Step 01
-          </span>
-          <span class="font-mono text-[11px] text-slate-500">~10 sec</span>
-        </div>
+    .creator-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
 
-        <p class="text-sm text-slate-200 leading-relaxed">
-          Open my X (Twitter) profile, pick any post, and copy its link.
-        </p>
+    .creator-chip:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
 
-        <a
-          id="x-profile-btn"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-5 py-3 rounded-xl bg-white text-[#070710] font-display font-bold text-sm tracking-tight hover:bg-violet-50 active:scale-[0.98] shadow-[0_0_25px_rgba(255,255,255,0.14)] transition"
-        >
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-          <span>Go to X Profile</span>
-        </a>
-      </div>
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c5cff, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
 
-      <!-- Step 2 -->
-      <form
-        id="unlock-form"
-        class="p-4 sm:p-5 rounded-xl bg-[#070710]/85 border border-white/[0.08] hover:border-cyan-500/30 transition-colors space-y-3.5"
-        novalidate
-      >
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300 bg-cyan-500/15 px-2.5 py-0.5 rounded-md border border-cyan-400/25">
-            Step 02
-          </span>
-          <span class="font-mono text-[11px] text-slate-500">Instant unlock</span>
-        </div>
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        <label for="post-link" class="text-sm text-slate-200 block leading-relaxed">
-          Paste the copied X post link below to unlock:
-        </label>
+    .creator-handle {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
 
-        <input
-          id="post-link"
-          type="text"
-          autocomplete="off"
-          placeholder="https://x.com/username/status/..."
-          class="w-full px-4 py-3 rounded-xl bg-[#0b0b16] border border-white/10 font-mono text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-500/25 transition"
-        />
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+    }
 
-        <p id="error-msg" class="text-xs font-medium text-rose-400 hidden">
-          Please paste a link in the box first.
-        </p>
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+    }
 
-        <button
-          id="submit-btn"
-          type="submit"
-          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 hover:from-violet-500 hover:via-fuchsia-500 hover:to-indigo-500 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base tracking-tight transition flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_30px_rgba(139,92,246,0.4)]"
-        >
-          <span>Unlock Free List</span>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </button>
-      </form>
-    </section>
+    .status-pill.unlocked {
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
 
-    <!-- Success Banner (Hidden until unlocked) -->
-    <div
-      id="unlocked-banner"
-      class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-cyan-500/10 border border-emerald-400/35 shadow-[0_0_30px_rgba(16,185,129,0.16)] flex items-center gap-3.5"
-    >
-      <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-      <div>
-        <p class="font-display text-base font-bold text-emerald-300 tracking-tight">Access Unlocked!</p>
-        <p class="text-xs sm:text-sm text-emerald-100/80">Bookmark this page or grab all links below.</p>
-      </div>
-    </div>
+    .status-pill.unlocked .status-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
 
-    <!-- Resource List Section -->
-    <section id="resource-section" class="relative">
-      <!-- Lock Overlay -->
-      <div
-        id="lock-overlay"
-        class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-[#05050a]/45"
-      >
-        <div class="px-4 py-2.5 rounded-full bg-[#0e0e1c]/95 backdrop-blur-md border border-violet-400/35 font-mono text-[11px] sm:text-xs font-medium tracking-wide text-violet-200 shadow-[0_0_30px_rgba(139,92,246,0.28)]">
-          LOCKED PREVIEW &bull; COMPLETE STEPS ABOVE
-        </div>
-      </div>
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
 
-      <!-- Content Container (Blurred while locked) -->
-      <div
-        id="resource-content"
-        class="bg-[#0c0c18]/80 backdrop-blur-2xl border border-white/10 rounded-2xl p-5 sm:p-6 space-y-4 blur-md select-none pointer-events-none transition-all duration-500 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)]"
-      >
-        <div class="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
-          <h3 class="font-display font-bold text-white text-lg tracking-tight">
-            Unlocked Resources
-          </h3>
-          <span
-            id="item-count"
-            class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-violet-500/10 text-violet-300 border border-violet-400/20"
-          ></span>
-        </div>
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c4b5fd;
+      background: rgba(124, 92, 255, 0.12);
+      border: 1px solid rgba(124, 92, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
 
-        <!-- Tools List rendered by JS -->
-        <div id="tools-list" class="space-y-3"></div>
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 30%, #a5b0cf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        <!-- Optional Extra Link Button (Notion / Google Drive / Sheet) -->
-        <div id="bonus-box" class="hidden pt-4 border-t border-white/[0.08]">
-          <a
-            id="bonus-link"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block w-full text-center py-3.5 rounded-xl bg-gradient-to-r from-white to-violet-100 hover:from-violet-50 hover:to-white text-[#070710] font-display font-bold text-sm tracking-tight shadow-[0_0_25px_rgba(139,92,246,0.2)] transition"
-          ></a>
-        </div>
-      </div>
-    </section>
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
 
-    <!-- Footer -->
-    <footer class="text-center pt-4 text-xs text-slate-500">
-      Curated by
-      <a
-        id="footer-handle"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="font-mono text-violet-300 hover:text-cyan-300 underline decoration-violet-500/40 underline-offset-4 transition"
-      ></a>
-    </footer>
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
 
-  </main>
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
 
-  <script>
-    // =========================================================
-    // YAHAN APNI DETAILS EDIT KAREIN (SIRF YEH HISSA BADALNA HAI)
-    // =========================================================
-    const SITE_CONFIG = {
-      badge: "FREE RESOURCE • 2026 EDITION",
-      title: "Top 10 Uncensored AI Tools",
-      subtitle: "Handpicked free AI tools for video, automation, and content creation. No paid subscription needed.",
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
 
-      // Apna X (Twitter) username aur profile link yahan daalein:
-      xHandle: "@rahulxbt1",
-      xProfileUrl: "https://x.com/rahulxbt1",
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-      // Optional: Agar Notion / Google Doc / Drive link bhi dena ho to yahan daalein (warna khali "" chhod dein)
-      bonusButtonText: "Open Full Notion Sheet →",
-      bonusUrl: "",
+    /* Gate Card Stack */
+    .gate-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
 
-      // Yahan apni tools list ya prompts add/edit karein:
-      resources: [
-        {
-          1. DeepSeek V4.1 Flash
-2. GLM 5.3
-3. Kimi K3.1 Pro 
-4. GLM 5.3 Flash 
-5. Qwen4-35B-A3B 
-6. Inkling 2 
-7. Inkling 2 Mini
-8. Gemma 4 31B Heretic
-9. Hermes 4 70B
-10. Dolphin Mistral 24B Venice Edition
-        }
-      ]
-    };
-    // =========================================================
-    // NEECHE KE CODE KO CHANGE KARNE KI ZAROORAT NAHI HAI
-    // =========================================================
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      transition: border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
 
-    /**
-     * Initializes page content from SITE_CONFIG and binds unlock interactions.
-     */
-    function initPage() {
-      try {
-        // Basic text & header bindings
-        document.title = SITE_CONFIG.title;
-        document.getElementById("badge-text").textContent = SITE_CONFIG.badge;
-        document.getElementById("main-title").textContent = SITE_CONFIG.title;
-        document.getElementById("main-subtitle").textContent = SITE_CONFIG.subtitle;
-        document.getElementById("x-profile-btn").href = SITE_CONFIG.xProfileUrl;
+    .step-card.active {
+      border-color: rgba(124, 92, 255, 0.42);
+      box-shadow: 0 18px 50px -24px var(--accent-glow);
+    }
 
-        const footerHandle = document.getElementById("footer-handle");
-        footerHandle.textContent = SITE_CONFIG.xHandle;
-        footerHandle.href = SITE_CONFIG.xProfileUrl;
+    .step-card.completed {
+      border-color: var(--emerald-border);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.07), rgba(17, 19, 26, 0.8));
+    }
 
-        // Render tool cards safely
-        const toolsList = document.getElementById("tools-list");
-        document.getElementById("item-count").textContent = `${SITE_CONFIG.resources.length} items`;
+    .step-card.locked {
+      opacity: 0.48;
+      pointer-events: none;
+      filter: grayscale(0.25);
+    }
 
-        SITE_CONFIG.resources.forEach((item) => {
-          const card = document.createElement("div");
-          card.className =
-            "p-4 rounded-xl bg-[#080812]/80 hover:bg-[#111124]/90 border border-white/[0.07] hover:border-violet-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition";
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
 
-          card.innerHTML = `
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <h4 class="font-display font-bold text-white text-base tracking-tight">${item.name}</h4>
-                <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-violet-500/10 text-violet-300 border border-violet-400/20">${item.category}</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${item.description}</p>
-            </div>
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-               class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-500/15 to-cyan-500/15 hover:from-violet-600 hover:to-fuchsia-600 text-violet-200 hover:text-white border border-violet-400/30 font-display font-bold text-xs tracking-tight transition">
-              Visit &rarr;
-            </a>
-          `;
-          toolsList.appendChild(card);
-        });
+    .step-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
 
-        // Optional bonus link handling
-        if (SITE_CONFIG.bonusUrl && SITE_CONFIG.bonusUrl.trim() !== "") {
-          document.getElementById("bonus-box").classList.remove("hidden");
-          const bonusLink = document.getElementById("bonus-link");
-          bonusLink.href = SITE_CONFIG.bonusUrl;
-          bonusLink.textContent = SITE_CONFIG.bonusButtonText;
-        }
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
 
-        // Form unlock logic
-        const form = document.getElementById("unlock-form");
-        const input = document.getElementById("post-link");
-        const errorMsg = document.getElementById("error-msg");
-        const submitBtn = document.getElementById("submit-btn");
+    .step-card.completed .step-badge {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
 
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          const value = input.value.trim();
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
 
-          if (value.length === 0) {
-            errorMsg.classList.remove("hidden");
-            input.focus();
-            return;
-          }
+    .step-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
 
-          errorMsg.classList.add("hidden");
-          submitBtn.disabled = true;
-          submitBtn.classList.add("opacity-80", "cursor-not-allowed");
-          submitBtn.innerHTML = `
-            <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
-            </svg>
-            <span>Verifying post link...</span>
-          `;
+    .step-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
 
-          setTimeout(() => {
-            document.getElementById("gate-card").classList.add("hidden");
-            document.getElementById("unlocked-banner").classList.remove("hidden");
-            document.getElementById("lock-overlay").classList.add("hidden");
+    .step-card.completed .step-tag {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
 
-            const resourceContent = document.getElementById("resource-content");
-            resourceContent.classList.remove("blur-md", "select-none", "pointer-events-none");
+    /* Buttons */
+    .btn {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
 
-            document.getElementById("unlocked-banner").scrollIntoView({ behavior: "smooth" });
-          }, 1100);
-        });
-      } catch (err) {
-        console.error("Failed to initialize resource page:", err);
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-x {
+      background: #ffffff;
+      color: #08090d;
+      box-shadow: 0 10px 26px -12px rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-x:hover {
+      background: #eceff8;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c5cff 0%, #5b6cff 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 30px -10px rgba(124, 92, 255, 0.65);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-done {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      cursor: default;
+    }
+
+    /* Input Field */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(6, 7, 10, 0.72);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18);
+    }
+
+    .helper-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Vault Section (Unlocked Resources) */
+    .vault-section {
+      display: none;
+      margin-top: 28px;
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .vault-section.visible {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
 
-    // Run initialization when DOM is ready
-    document.addEventListener("DOMContentLoaded", initPage);
+    .vault-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(124, 92, 255, 0.1));
+      border: 1px solid var(--emerald-border);
+      margin-bottom: 22px;
+    }
+
+    .vault-banner h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .vault-banner p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: #ffffff;
+      color: #06070a;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Resource Cards */
+    .resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      backdrop-filter: blur(18px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .resource-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .resource-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cat-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .cat-PROMPT { background: rgba(124, 92, 255, 0.15); color: #c4b5fd; border-color: rgba(124, 92, 255, 0.35); }
+    .cat-ALPHA { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.32); }
+    .cat-WORKFLOW { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.32); }
+    .cat-GUIDE { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.32); }
+    .cat-DEFAULT { background: rgba(251, 113, 133, 0.14); color: #fda4af; border-color: rgba(251, 113, 133, 0.32); }
+
+    .resource-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .resource-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .resource-summary {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    /* Workflow / Guide Bullet Steps */
+    .resource-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .resource-steps li {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      color: #d7dcf0;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Copyable Prompt / Alpha Box */
+    .copy-box {
+      background: #08090e;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .copy-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .copy-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 5px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .copy-btn.copied {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .copy-content {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: #dbe2ff;
+      padding: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    /* External Resource Link */
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.16s ease;
+    }
+
+    .resource-link:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 32px 16px 64px;
+      }
+      .step-card, .resource-card {
+        padding: 18px;
+      }
+      .step-header {
+        flex-direction: column;
+      }
+      .step-tag {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb"></div>
+
+  <main class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <a id="creator-link" class="creator-chip" href="#" target="_blank" rel="noopener noreferrer">
+        <div id="creator-avatar" class="avatar">YN</div>
+        <span id="creator-handle" class="creator-handle">@yourhandle</span>
+      </a>
+
+      <div id="status-pill" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="status-text">LOCKED • 0/2 STEPS</span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div id="hero-eyebrow" class="eyebrow">EXCLUSIVE VAULT • FREE ACCESS</div>
+      <h1 id="hero-title">Unlock The Complete Vault</h1>
+      <p id="hero-subtitle">Complete two quick steps below to get instant access to prompts, alpha, workflows, and guides.</p>
+    </header>
+
+    <!-- Progress -->
+    <div id="progress-wrap" class="progress-wrap">
+      <div class="progress-meta">
+        <span>UNLOCK PROGRESS</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Social Gate -->
+    <section id="gate-section" class="gate-stack">
+      <!-- STEP 1: Follow on X -->
+      <div id="step-1" class="step-card active">
+        <div class="step-header">
+          <div class="step-left">
+            <div id="step-1-badge" class="step-badge">01</div>
+            <div>
+              <h2 id="step-1-title" class="step-title">Follow on X (Twitter)</h2>
+              <p id="step-1-desc" class="step-desc">Click below to open my X profile, hit Follow, and come back to this tab.</p>
+            </div>
+          </div>
+          <span id="step-1-tag" class="step-tag">REQUIRED</span>
+        </div>
+
+        <button id="follow-btn" class="btn btn-x" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span id="follow-btn-text">Follow @yourhandle on X</span>
+        </button>
+      </div>
+
+      <!-- STEP 2: Paste Post Link & Unlock -->
+      <div id="step-2" class="step-card locked">
+        <div class="step-header">
+          <div class="step-left">
+            <div id="step-2-badge" class="step-badge">02</div>
+            <div>
+              <h2 id="step-2-title" class="step-title">Verify Post Engagement</h2>
+              <p id="step-2-desc" class="step-desc">Paste the X post link (or your reply/repost link) below and unlock instantly.</p>
+            </div>
+          </div>
+          <span id="step-2-tag" class="step-tag">LOCKED</span>
+        </div>
+
+        <form id="unlock-form" class="input-group">
+          <input
+            id="post-link-input"
+            class="input-field"
+            type="text"
+            placeholder="https://x.com/username/status/..."
+            autocomplete="off"
+          />
+          <button id="unlock-btn" class="btn btn-primary" type="submit">
+            <span>Unlock All Resources</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+          <div class="helper-note">
+            <span>⚡ Instant unlock — no login or password needed.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Unlocked Resources Vault -->
+    <section id="vault-section" class="vault-section">
+      <div class="vault-banner">
+        <div>
+          <h2 id="vault-title">Vault Unlocked</h2>
+          <p id="vault-subtitle">Copy any prompt, save the workflow, or bookmark this page for later.</p>
+        </div>
+        <span id="resource-count" class="step-tag" style="background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald);">0 ITEMS</span>
+      </div>
+
+      <div id="filter-bar" class="filter-bar"></div>
+      <div id="resource-list" class="resource-list"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Curated by <a id="footer-link" href="#" target="_blank" rel="noopener noreferrer">@yourhandle</a>
+    </footer>
+  </main>
+
+  <script>
+    /* =====================================================================
+       EASY EDITABLE CONFIG — बस नीचे की details बदलो और Vercel पर Deploy कर दो
+       ===================================================================== */
+    const CONFIG = {
+      // 1. अपना X (Twitter) username डालें (बिना @ के)
+      xHandle: "rahulxbt1",
+      creatorName: "Your Name",
+      avatarInitials: "YN", // अगर फोटो नहीं लगानी तो 2 अक्षर डालें
+      avatarUrl: "",        // अगर DP लगानी है तो image URL डालें (वरना खाली छोड़ें)
+
+      // 2. पेज का टाइटल और हेडिंग
+      pageTitle: "Exclusive AI & Alpha Vault",
+      eyebrow: "EXCLUSIVE VAULT • UPDATED",
+      headline: "Unlock The Private Alpha & Prompt Vault",
+      subheadline: "Follow on X and drop the post link below to get instant access to battle-tested prompts, workflows, and hidden guides.",
+
+      // 3. स्टेप्स का टेक्स्ट
+      step1Title: "Follow on X (Twitter)",
+      step1Desc: "Click below to open my X profile, tap Follow, and return to this page.",
+      step2Title: "Drop Your X Post / Reply Link",
+      step2Desc: "Like & comment on the post, paste the link below, and hit Unlock.",
+      step2Placeholder: "https://x.com/yourhandle/status/...",
+      unlockBtnText: "Unlock All Resources",
+
+      // 4. अगर true करोगे तो एक बार unlock करने के बाद user को दोबारा gate नहीं दिखेगा
+      // टेस्टिंग के लिए इसे false रहने दें, live करने के बाद चाहें तो true कर दें
+      rememberUnlock: false,
+
+      // 5. अनलॉक होने के बाद दिखने वाला हेडर
+      vaultTitle: "Access Granted — Welcome Inside",
+      vaultSubtitle: "Everything inside is ready to copy, paste, and execute.",
+
+      // 6. अपने RESOURCES यहाँ एडिट या नए Add करें!
+      // category में लिख सकते हैं: "PROMPT", "ALPHA", "WORKFLOW", "GUIDE", या कुछ भी कस्टम
+      resources: [
+        {
+          category: "PROMPT",
+          title: "Viral X Thread & Hook Architect Prompt",
+          summary: "Paste this into ChatGPT, Claude, or Gemini to turn any raw idea into high-bookmark X threads with zero AI fluff.",
+          copyLabel: "AI PROMPT",
+          copyableText: `Act as a top 0.1% X (Twitter) growth strategist.
+Topic: [INSERT YOUR TOPIC HERE]
+
+Write 5 scroll-stopping hooks using curiosity gaps and specific numbers.
+Then write a clean 7-item bookmark-worthy list post:
+- Short punchy lines
+- No hashtags, no clichés
+- End with a soft bookmark CTA.`,
+          steps: [],
+          linkUrl: "",
+          linkLabel: ""
+        },
+        {
+          category: "ALPHA",
+          title: "2026 High-Signal Crypto & AI Watchlist",
+          summary: "Key sectors showing real revenue, active developer growth, and strong narrative momentum right now.",
+          copyLabel: "ALPHA NOTES",
+          copyableText: `1. Stablecoin Payment Rails — Focus on teams building real settlement volume over hype.
+2. Decentralized Compute — Track actual GPU utilization & monthly revenue, not just token price.
+3. AI Agent Infrastructure — Tools enabling wallets, verification, and automated execution.`,
+          steps: [
+            "Filter projects by 30-day revenue growth before checking social hype.",
+            "Track GitHub commit velocity and institutional partnerships.",
+            "Always set invalidation levels before entering any position."
+          ],
+          linkUrl: "",
+          linkLabel: ""
+        },
+        {
+          category: "WORKFLOW",
+          title: "Zero-Cost Daily Content Automation Pipeline",
+          summary: "A repeatable 30-minute daily system to research trends, draft content, and funnel clicks into your own asset.",
+          copyLabel: "DAILY CHECKLIST",
+          copyableText: `00-10 min: Scan 5 niche accounts + bookmark top performing hooks.
+10-20 min: Rewrite 1 core insight with your own angle and clear formatting.
+20-30 min: Attach a Social Gate link in the reply to capture followers & clicks.`,
+          steps: [
+            "Collect 3 winning formats every week in a swipe file.",
+            "Publish value-first posts with a clean visual or structured list.",
+            "Drop this Vercel gate link in the second tweet for maximum reach."
+          ],
+          linkUrl: "https://vercel.com",
+          linkLabel: "Open Vercel Dashboard"
+        },
+        {
+          category: "GUIDE",
+          title: "Complete Guide to Hosting Free Funnels",
+          summary: "Step-by-step playbook to launch unlimited fast landing pages on GitHub + Vercel with zero monthly cost.",
+          copyLabel: "",
+          copyableText: "",
+          steps: [
+            "Create a free GitHub repository and upload your index.html file.",
+            "Import the repository inside Vercel and click Deploy.",
+            "Update the CONFIG object anytime on GitHub — Vercel auto-updates in 15 seconds."
+          ],
+          linkUrl: "https://github.com",
+          linkLabel: "Go to GitHub"
+        }
+      ]
+    };
+
+    /* =====================================================================
+       APP LOGIC — नीचे कुछ भी एडिट करने की ज़रूरत नहीं है
+       ===================================================================== */
+    const STORAGE_KEY = `social_gate_unlocked_${CONFIG.xHandle}`;
+    let step1Done = false;
+    let step1Waiting = false;
+    let vaultUnlocked = false;
+    let activeFilter = "ALL";
+    let copyStore = [];
+
+    // DOM Elements
+    const el = {
+      creatorLink: document.getElementById("creator-link"),
+      creatorAvatar: document.getElementById("creator-avatar"),
+      creatorHandle: document.getElementById("creator-handle"),
+      footerLink: document.getElementById("footer-link"),
+      statusPill: document.getElementById("status-pill"),
+      statusText: document.getElementById("status-text"),
+      heroEyebrow: document.getElementById("hero-eyebrow"),
+      heroTitle: document.getElementById("hero-title"),
+      heroSubtitle: document.getElementById("hero-subtitle"),
+      progressFill: document.getElementById("progress-fill"),
+      progressPercent: document.getElementById("progress-percent"),
+      step1Card: document.getElementById("step-1"),
+      step1Badge: document.getElementById("step-1-badge"),
+      step1Title: document.getElementById("step-1-title"),
+      step1Desc: document.getElementById("step-1-desc"),
+      step1Tag: document.getElementById("step-1-tag"),
+      followBtn: document.getElementById("follow-btn"),
+      followBtnText: document.getElementById("follow-btn-text"),
+      step2Card: document.getElementById("step-2"),
+      step2Badge: document.getElementById("step-2-badge"),
+      step2Title: document.getElementById("step-2-title"),
+      step2Desc: document.getElementById("step-2-desc"),
+      step2Tag: document.getElementById("step-2-tag"),
+      unlockForm: document.getElementById("unlock-form"),
+      postLinkInput: document.getElementById("post-link-input"),
+      unlockBtn: document.getElementById("unlock-btn"),
+      gateSection: document.getElementById("gate-section"),
+      vaultSection: document.getElementById("vault-section"),
+      vaultTitle: document.getElementById("vault-title"),
+      vaultSubtitle: document.getElementById("vault-subtitle"),
+      resourceCount: document.getElementById("resource-count"),
+      filterBar: document.getElementById("filter-bar"),
+      resourceList: document.getElementById("resource-list")
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function initPage() {
+      const cleanHandle = CONFIG.xHandle.replace(/^@/, "");
+      const profileUrl = `https://x.com/${cleanHandle}`;
+      const followIntentUrl = `https://x.com/intent/follow?screen_name=${encodeURIComponent(cleanHandle)}`;
+
+      document.title = CONFIG.pageTitle;
+      el.creatorLink.href = profileUrl;
+      el.footerLink.href = profileUrl;
+      el.creatorHandle.textContent = `@${cleanHandle}`;
+      el.footerLink.textContent = `@${cleanHandle}`;
+
+      if (CONFIG.avatarUrl && CONFIG.avatarUrl.trim() !== "") {
+        el.creatorAvatar.innerHTML = `<img src="${escapeHtml(CONFIG.avatarUrl)}" alt="${escapeHtml(CONFIG.creatorName)}" />`;
+      } else {
+        el.creatorAvatar.textContent = CONFIG.avatarInitials || cleanHandle.slice(0, 2).toUpperCase();
+      }
+
+      el.heroEyebrow.textContent = CONFIG.eyebrow;
+      el.heroTitle.textContent = CONFIG.headline;
+      el.heroSubtitle.textContent = CONFIG.subheadline;
+      el.step1Title.textContent = CONFIG.step1Title;
+      el.step1Desc.textContent = CONFIG.step1Desc;
+      el.followBtnText.textContent = `Follow @${cleanHandle} on X`;
+      el.step2Title.textContent = CONFIG.step2Title;
+      el.step2Desc.textContent = CONFIG.step2Desc;
+      el.postLinkInput.placeholder = CONFIG.step2Placeholder;
+      el.unlockBtn.querySelector("span").textContent = CONFIG.unlockBtnText;
+      el.vaultTitle.textContent = CONFIG.vaultTitle;
+      el.vaultSubtitle.textContent = CONFIG.vaultSubtitle;
+
+      // Step 1 Click: Open X Follow Intent Page
+      el.followBtn.addEventListener("click", () => {
+        if (step1Done) return;
+
+        window.open(followIntentUrl, "_blank", "noopener,noreferrer");
+        step1Waiting = true;
+        const clickTime = Date.now();
+
+        el.followBtn.innerHTML = `<span class="spinner"></span><span>Waiting for you to follow & return...</span>`;
+        el.step1Tag.textContent = "CHECKING...";
+
+        const finishIfReady = () => {
+          if (!step1Waiting || step1Done) return;
+          const elapsed = Date.now() - clickTime;
+          const waitMore = Math.max(0, 1200 - elapsed);
+          setTimeout(() => completeStep1(), waitMore);
+        };
+
+        // Detect when user returns from X tab
+        const onReturn = () => {
+          if (!document.hidden) {
+            finishIfReady();
+            document.removeEventListener("visibilitychange", onReturn);
+            window.removeEventListener("focus", onReturn);
+          }
+        };
+
+        document.addEventListener("visibilitychange", onReturn);
+        window.addEventListener("focus", onReturn);
+
+        // Fallback in case browser doesn't fire focus/visibility event
+        setTimeout(() => {
+          if (step1Waiting && !step1Done) {
+            completeStep1();
+            document.removeEventListener("visibilitychange", onReturn);
+            window.removeEventListener("focus", onReturn);
+          }
+        }, 4000);
+      });
+
+      // Step 2 Submit: Works with link, any text, or even empty input
+      el.unlockForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!step1Done || vaultUnlocked) return;
+
+        el.unlockBtn.disabled = true;
+        el.unlockBtn.innerHTML = `<span class="spinner"></span><span>Unlocking Vault...</span>`;
+
+        setTimeout(() => {
+          unlockVault(true);
+        }, 700);
+      });
+
+      // Check saved state if rememberUnlock is enabled
+      if (CONFIG.rememberUnlock && localStorage.getItem(STORAGE_KEY) === "true") {
+        completeStep1(true);
+        unlockVault(false);
+      }
+    }
+
+    function completeStep1(instant = false) {
+      if (step1Done) return;
+      step1Done = true;
+      step1Waiting = false;
+
+      el.step1Card.classList.remove("active");
+      el.step1Card.classList.add("completed");
+      el.step1Badge.textContent = "✓";
+      el.step1Tag.textContent = "COMPLETED";
+      el.followBtn.className = "btn btn-done";
+      el.followBtn.innerHTML = `<span>✓ Followed @${escapeHtml(CONFIG.xHandle.replace(/^@/, ""))}</span>`;
+
+      // Activate Step 2
+      el.step2Card.classList.remove("locked");
+      el.step2Card.classList.add("active");
+      el.step2Tag.textContent = "READY";
+
+      // Update progress
+      el.progressFill.style.width = "50%";
+      el.progressPercent.textContent = "50%";
+      el.statusText.textContent = "1/2 STEPS DONE";
+
+      if (!instant) {
+        setTimeout(() => el.postLinkInput.focus(), 200);
+      }
+    }
+
+    function unlockVault(shouldScroll = true) {
+      if (vaultUnlocked) return;
+      vaultUnlocked = true;
+
+      if (CONFIG.rememberUnlock) {
+        localStorage.setItem(STORAGE_KEY, "true");
+      }
+
+      // Mark Step 2 Complete
+      el.step2Card.classList.remove("active");
+      el.step2Card.classList.add("completed");
+      el.step2Badge.textContent = "✓";
+      el.step2Tag.textContent = "VERIFIED";
+      el.postLinkInput.disabled = true;
+      el.unlockBtn.className = "btn btn-done";
+      el.unlockBtn.innerHTML = `<span>✓ Resources Unlocked</span>`;
+
+      // Update Status & Progress
+      el.progressFill.style.width = "100%";
+      el.progressPercent.textContent = "100%";
+      el.statusPill.classList.add("unlocked");
+      el.statusText.textContent = "UNLOCKED • FULL ACCESS";
+
+      // Render Vault
+      renderFilters();
+      renderResources();
+      el.vaultSection.classList.add("visible");
+
+      if (shouldScroll) {
+        setTimeout(() => {
+          el.vaultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
+    }
+
+    function renderFilters() {
+      const categories = [...new Set(CONFIG.resources.map((r) => (r.category || "RESOURCE").toUpperCase()))];
+      if (categories.length <= 1) {
+        el.filterBar.style.display = "none";
+        return;
+      }
+
+      const allCats = ["ALL", ...categories];
+      el.filterBar.innerHTML = allCats
+        .map(
+          (cat) => `
+          <button
+            type="button"
+            class="filter-pill ${cat === activeFilter ? "active" : ""}"
+            data-filter="${escapeHtml(cat)}"
+          >
+            ${escapeHtml(cat)}
+          </button>`
+        )
+        .join("");
+
+      el.filterBar.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          renderFilters();
+          renderResources();
+        });
+      });
+    }
+
+    function renderResources() {
+      copyStore = [];
+      const filtered = CONFIG.resources.filter((item) => {
+        if (activeFilter === "ALL") return true;
+        return (item.category || "RESOURCE").toUpperCase() === activeFilter;
+      });
+
+      el.resourceCount.textContent = `${filtered.length} ${filtered.length === 1 ? "ITEM" : "ITEMS"}`;
+
+      el.resourceList.innerHTML = filtered
+        .map((item, idx) => {
+          const catUpper = (item.category || "RESOURCE").toUpperCase();
+          const catClass = ["PROMPT", "ALPHA", "WORKFLOW", "GUIDE"].includes(catUpper)
+            ? `cat-${catUpper}`
+            : "cat-DEFAULT";
+
+          let stepsHtml = "";
+          if (Array.isArray(item.steps) && item.steps.length > 0) {
+            stepsHtml = `
+              <ul class="resource-steps">
+                ${item.steps
+                  .map(
+                    (step, sIdx) => `
+                    <li>
+                      <span class="step-num">0${sIdx + 1}</span>
+                      <span>${escapeHtml(step)}</span>
+                    </li>`
+                  )
+                  .join("")}
+              </ul>`;
+          }
+
+          let copyHtml = "";
+          if (item.copyableText && item.copyableText.trim() !== "") {
+            const storeIdx = copyStore.length;
+            copyStore.push(item.copyableText);
+            copyHtml = `
+              <div class="copy-box">
+                <div class="copy-box-header">
+                  <span class="copy-label">${escapeHtml(item.copyLabel || catUpper)}</span>
+                  <button type="button" class="copy-btn" data-copy-idx="${storeIdx}">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <pre class="copy-content">${escapeHtml(item.copyableText)}</pre>
+              </div>`;
+          }
+
+          let linkHtml = "";
+          if (item.linkUrl && item.linkUrl.trim() !== "") {
+            linkHtml = `
+              <a class="resource-link" href="${escapeHtml(item.linkUrl)}" target="_blank" rel="noopener noreferrer">
+                <span>${escapeHtml(item.linkLabel || "Open Resource")}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>`;
+          }
+
+          return `
+            <article class="resource-card">
+              <div class="resource-top">
+                <span class="cat-badge ${catClass}">${escapeHtml(catUpper)}</span>
+                <span class="resource-index">#${String(idx + 1).padStart(2, "0")}</span>
+              </div>
+              <h3 class="resource-title">${escapeHtml(item.title)}</h3>
+              ${item.summary ? `<p class="resource-summary">${escapeHtml(item.summary)}</p>` : ""}
+              ${stepsHtml}
+              ${copyHtml}
+              ${linkHtml}
+            </article>`;
+        })
+        .join("");
+    }
+
+    // One-Click Copy Handler
+    el.resourceList.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+
+      const idx = Number(btn.dataset.copyIdx);
+      const text = copyStore[idx] || "";
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      btn.classList.add("copied");
+      btn.querySelector("span").textContent = "Copied!";
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.querySelector("span").textContent = "Copy";
+      }, 1800);
+    });
+
+    initPage();
   </script>
 </body>
 </html>
-```
