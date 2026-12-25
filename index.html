@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free AI drops by @rahulxbt1</title>
-<meta name="description" content="Free AI prompts, tools and websites. Follow, share and unlock.">
+<meta name="description" content="Free AI prompts, tools and websites. Follow and unlock.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2b2fd6;--ink:#10113a;--paper:#fff;--sun:#ffd23f;--mint:#7df0b5;--soft:#d9dbff}
@@ -22,9 +22,7 @@ h2{font-size:1.6rem;margin:44px 0 16px}
 .card.done{background:var(--mint)}
 button,.btn{display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:11px 18px;font:600 1rem "Instrument Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
 button:active,.btn:active{transform:translateY(2px)}
-button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-textarea,input{width:100%;border:2px solid var(--ink);border-radius:12px;padding:12px;font:inherit;color:var(--ink);background:#fff;margin-bottom:8px}
-textarea{min-height:130px;resize:vertical}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #msg{min-height:1.5em;font-weight:600;margin-top:6px}
 .item{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
 .rank{font:800 2rem "Bricolage Grotesque",sans-serif;color:var(--bg)}
@@ -41,14 +39,13 @@ footer{color:var(--soft);font-size:.9rem;margin-top:30px}
   <h1 id="title"></h1>
   <p class="lead" id="lead"></p>
 
-  <h2>Unlock in 3 steps</h2>
+  <h2>Unlock in 2 steps</h2>
   <section class="card" id="s1">
     <h3>1. Follow me on X</h3>
     <a class="btn" id="follow" target="_blank" rel="noopener">Follow</a>
   </section>
   <section class="card" id="s2">
-    <h3>2. Paste your post link</h3>
-    <input id="link" type="url" placeholder="https://x.com/yourname/status/123..." aria-label="Link to your post">
+    <h3>2. Unlock your resources</h3>
     <button id="unlock">Unlock resources</button>
     <p id="msg" role="status"></p>
   </section>
@@ -64,8 +61,7 @@ const DROP = {
   id: "claude-skills-1",   // change for every new drop (locks the page again)
   handle: "rahulxbt1",
   title: "5 free skills that make Claude far better",
-  lead: "Follow, share one post, and get all five GitHub links.",
-  post: "Found 5 free Claude skills and tools on GitHub for memory, design, documents and better coding. Grab them here via @rahulxbt1:",
+  lead: "Follow me and get all five GitHub links.",
   items: [  // shown in this order
     {rank:5, name:"Find Skills (Vercel)", stat:"⭐ 39.4K, most-installed skill (4.4M installs)", text:"Tell Claude what you’re building and it finds and installs the right skills for you.", url:"https://github.com/vercel-labs/skills"},
     {rank:4, name:"Claude-Mem", stat:"⭐ 117K", text:"Gives Claude memory across sessions and saves tokens by loading only what’s relevant.", url:"https://github.com/thedotmack/claude-mem"},
@@ -78,7 +74,7 @@ const DROP = {
 
 const $ = id => document.getElementById(id);
 const KEY = "unlock:" + DROP.id;
-const done = {follow:false, share:false};
+const done = {follow:false};
 let open = false;
 try { open = localStorage.getItem(KEY) === "1"; } catch(e) {}
 
@@ -88,7 +84,6 @@ $("follow").href = "https://x.com/intent/follow?screen_name=" + DROP.handle;
 $("follow").textContent = "Follow @" + DROP.handle;
 $("title").textContent = DROP.title;
 $("lead").textContent = DROP.lead;
-$("post").value = DROP.post + " " + location.href.split(/[?#]/)[0];
 
 function render(){
   $("listTitle").textContent = open ? "Unlocked. Enjoy!" : "What’s inside (locked)";
@@ -97,30 +92,17 @@ function render(){
       <span class="rank">#${i.rank}</span>
       <h3 class="what">${open ? i.name : "Hidden resource"}</h3>
       <p class="stat">${i.stat}</p>
-      <p class="what">${open ? i.text : "Complete the three steps to see this one."}</p>
+      <p class="what">${open ? i.text : "Complete both steps to see this one."}</p>
       <p>${open ? `<a class="btn" href="${i.url}" target="_blank" rel="noopener">Open on GitHub</a>` : `<span class="tag">🔒 Locked</span>`}</p>
     </article>`).join("");
 }
 
 $("follow").onclick = () => { done.follow = true; $("s1").classList.add("done"); };
-$("share").onclick = () => {
-  $("share").href = "https://x.com/intent/post?text=" + encodeURIComponent($("post").value);
-  done.share = true; $("s2").classList.add("done");
-};
-$("copy").onclick = async () => {
-  try { await navigator.clipboard.writeText($("post").value); }
-  catch(e) { $("post").select(); document.execCommand("copy"); }
-  $("copy").textContent = "Copied";
-  setTimeout(() => $("copy").textContent = "Copy text", 1500);
-};
 $("unlock").onclick = () => {
-  const ok = /^https:\/\/(www\.|mobile\.)?(x|twitter)\.com\/\w{1,15}\/status\/\d+/i.test($("link").value.trim());
   if (!done.follow) return $("msg").textContent = "Tap the follow button in step 1 first.";
-  if (!done.share) return $("msg").textContent = "Tap “Post on X” in step 2 first.";
-  if (!ok) return $("msg").textContent = "Paste the full link to your post (it contains /status/).";
   open = true;
   try { localStorage.setItem(KEY, "1"); } catch(e) {}
-  $("s3").classList.add("done");
+  $("s2").classList.add("done");
   $("msg").textContent = "Unlocked. Scroll down for your links.";
   render();
 };
